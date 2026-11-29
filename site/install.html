@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>ARTIHIVE — установка на M-Vave FM-1</title>
 <style>
   :root{--bg:#0a2233;--card:#0d2c42;--line:#1f4c6b;--ink:#f2faff;--dim:#a9cde6;--pink:#1a8bd7;--ok:#7fdca4;--warn:#ffc46b;--bad:#ff7d7d}
@@ -83,88 +83,87 @@
 </head>
 <body>
 <div class="wrap">
-  <header><div class="dot"></div><h1>ARTIHIVE</h1></header>
-  <p class="sub">Восьмиголосный экспериментальный дрон- и полифонический FM-синтезатор для M-Vave FM-1 · версия 2.0.6 · идентификатор <code>FM-1_9620</code></p>
-
-  <div class="card warn">
-    <h2>Прочитайте перед установкой</h2>
-    <p>Это сторонняя прошивка. У FM-1 <b>один банк флеша</b>: во время записи старая прошивка уже стёрта. Обрыв кабеля или питания на этом этапе означает, что устройство придётся оживлять через режим спасения (инструкция ниже).</p>
-    <p>ARTIHIVE 2.0.6 прошла полный автоматизированный набор тестов и установку через этот Web Installer на физический FM-1. Держите под рукой файл заводской прошивки V15/V16, чтобы при необходимости можно было вернуться на сток.</p>
-  </div>
-
-  <div class="card">
-    <h2>1 · Подготовка</h2>
-    <ol>
-      <li>Откройте эту страницу в <b>Chrome, Edge, Opera или другом браузере на Chromium</b> на компьютере. Firefox и Safari не умеют WebMIDI.</li>
-      <li>Подключите FM-1 кабелем USB-C <b>с передачей данных</b> и включите его.</li>
-      <li>Закройте всё, что могло занять MIDI-порт: онлайн-редакторы, DAW, другие установщики.</li>
-      <li>Если страница открыта во встроенном просмотре и MIDI недоступен — скачайте файл и откройте его прямо в браузере или разместите на любом HTTPS-хостинге.</li>
-    </ol>
-  </div>
-
-  <div class="card">
-    <h2>2 · Файл прошивки</h2>
-    <label class="drop" id="drop">
-      <input type="file" id="file" accept=".fwsc">
-      <div>Перетащите сюда <b>artihive-2.0.6.fwsc</b> или нажмите, чтобы выбрать</div>
-      <div class="note" style="margin-top:6px">Подойдёт и заводской .fwsc — так вы вернётесь на сток</div>
-    </label>
-    <div class="file" id="info">
-      <div class="kv"><span>Файл</span><span id="fname">—</span></div>
-      <div class="kv"><span>Размер</span><span id="fsize">—</span></div>
-      <div class="kv"><span>Идентификатор устройства</span><span id="fprod">—</span></div>
-      <div class="kv"><span>Проверка</span><span id="fcheck">—</span></div>
-    </div>
-    <div class="row">
-      <button class="primary" id="go" disabled>Установить</button>
-      <button id="resume" disabled>Продолжить прерванную запись</button>
-      <button id="probe">Найти устройство</button>
-    </div>
-    <div class="bar" id="bar"><i id="fill"></i></div>
-    <div class="status" id="status">Файл не выбран.</div>
-    <pre id="log"></pre>
-    <p class="note" style="margin-top:12px">Запись занимает около двух минут. Экран FM-1 покажет <b>UPDATE MODE</b> и проценты. Не отключайте кабель и не закрывайте страницу.</p>
-  </div>
-
-  <div class="card warn">
-    <h2>Если что-то оборвалось</h2>
-    <ul>
-      <li><b>Запись прервалась.</b> Переподключите кабель и нажмите «Продолжить прерванную запись». Загрузчик остаётся в устройстве и ждёт продолжения.</li>
-      <li><b>Устройство не отвечает или прошивка не грузится.</b> Если приложение ещё запускается, выключите FM-1, зажмите <code>OCT−</code> и, не отпуская, включите: появится <b>UPDATE MODE</b>, и эту страницу можно использовать снова. Если банк приложения пуст или повреждён до запуска ARTIHIVE, <code>OCT−</code> не поможет — нужен аппаратный boot ROM чипа и <a href="https://github.com/kurogedelic/FM-1-transporter">FM-1-transporter</a>.</li>
-      <li><b>Возврат на заводскую прошивку.</b> Выберите скачанный с сайта M-Vave файл V15/V16 и нажмите «Установить». Идентификатор в файле должен начинаться с <code>FM-1_</code>.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>Как играть в 2.0.6</h2>
-    <p>Короткое нажатие кнопки открывает страницу после отпускания. Удержание кнопки как модификатора страницу не переключает. HOME выбирает <b>DRONE</b> или <b>POLY</b>.</p>
-    <table>
-      <tr><td>HOME</td><td>DRONE / POLY и основные параметры голосов</td></tr>
-      <tr><td>EDIT</td><td>FM ROUTE: 2 LOOP · RING · CHAIN · REV · CROSS · SELF</td></tr>
-      <tr><td>ENV</td><td>FAST · REL · HOLD · ATK</td></tr>
-      <tr><td>LFO</td><td>HYPER LFO; повторное нажатие — LFO SPACE</td></tr>
-      <tr><td>FX</td><td>MOD DEL TIME; повторное нажатие — MOD DEL MOD; SCL — FREEZE</td></tr>
-      <tr><td>ARP</td><td>Арпеджиатор 30–300 BPM; внутренний или внешний MIDI Clock</td></tr>
-      <tr><td>SEQ</td><td>STEP; SEQ + HOME переключает DRONE/POLY</td></tr>
-      <tr><td>PLAY</td><td>Запуск или остановка ARP/STEP; MIDI Start/Continue/Stop также управляют транспортом</td></tr>
-      <tr><td>GLO + KNOB2</td><td>MOD ALL — одинаковый FM MOD для всех четырёх пар</td></tr>
-      <tr><td>GLO + KNOB3</td><td>VOICE ORDER — SPREAD / LINEAR</td></tr>
-      <tr><td>GLO + KNOB4</td><td>PRESS — уровень отклика клавиш панели</td></tr>
-      <tr><td>REC &gt; 0,7 с</td><td>SWARM; отпустите REC для возврата</td></tr>
-      <tr><td>SAVE + REC</td><td>Отмена последнего сеанса SWARM</td></tr>
-      <tr><td>SEQ + чёрная клавиша 1–10</td><td>Выбор или построение цепочки STEP-паттернов</td></tr>
-      <tr><td>SEQ + OCT−/OCT+</td><td>Навигация по шагам при остановленном STEP</td></tr>
-      <tr><td>FREEZE при запущенном ARP/STEP</td><td>Длина петли следует полному циклу секвенции и её темпу</td></tr>
-      <tr><td>Удерживать SAVE в STEP</td><td>Сохранить полный банк из десяти паттернов</td></tr>
-    </table>
-    <p class="note" style="margin-top:10px"><b>Новое в 2.0.6:</b> пользовательские пресеты теперь сохраняют BIT ROT, POLY ROOT, POLY DETUNE и POLY GLIDE. Пресеты предыдущих версий переносятся автоматически; для этих четырёх параметров используются безопасные значения по умолчанию.</p>
-    <p class="note" style="margin-top:10px">Подробное двуязычное описание STEP находится на основной странице сайта.</p>
-  </div>
-
-  <footer>ARTIHIVE 2.0.6 · GPL-3.0-only · независимая экспериментальная прошивка для исследования возможностей FM-1<br>Транспорт обновления: Felucca (Leo Kuroshita, Hügelton Instruments)</footer>
+<header><div class="dot"></div><h1>ARTIHIVE</h1></header>
+<p class="sub" data-en="Eight-voice experimental drone and polyphonic FM synthesizer for the M-Vave FM-1 · version 2.0.7 · identity &lt;code&gt;FM-1_9620&lt;/code&gt;" data-ru="Восьмиголосный экспериментальный дрон- и полифонический FM-синтезатор для M-Vave FM-1 · версия 2.0.7 · идентификатор &lt;code&gt;FM-1_9620&lt;/code&gt;">Восьмиголосный экспериментальный дрон- и полифонический FM-синтезатор для M-Vave FM-1 · версия 2.0.7 · идентификатор <code>FM-1_9620</code></p>
+<div class="card warn">
+<h2 data-en="Read before installing" data-ru="Прочитайте перед установкой">Прочитайте перед установкой</h2>
+<p data-en="This is third-party firmware. The FM-1 has &lt;b&gt;one flash bank&lt;/b&gt;: the old firmware is already erased during writing. Disconnecting power or USB at that point requires recovery mode (instructions below)." data-ru="Это сторонняя прошивка. У FM-1 &lt;b&gt;один банк флеша&lt;/b&gt;: во время записи старая прошивка уже стёрта. Обрыв кабеля или питания на этом этапе означает, что устройство придётся оживлять через режим спасения (инструкция ниже).">Это сторонняя прошивка. У FM-1 <b>один банк флеша</b>: во время записи старая прошивка уже стёрта. Обрыв кабеля или питания на этом этапе означает, что устройство придётся оживлять через режим спасения (инструкция ниже).</p>
+<p data-en="ARTIHIVE 2.0.7 passed the complete automated test suite and was installed with this Web Installer on a physical FM-1. Keep the factory V15/V16 package available in case you need to return to stock firmware." data-ru="ARTIHIVE 2.0.7 прошла полный автоматизированный набор тестов и установку через этот Web Installer на физический FM-1. Держите под рукой файл заводской прошивки V15/V16, чтобы при необходимости можно было вернуться на сток.">ARTIHIVE 2.0.7 прошла полный автоматизированный набор тестов и установку через этот Web Installer на физический FM-1. Держите под рукой файл заводской прошивки V15/V16, чтобы при необходимости можно было вернуться на сток.</p>
 </div>
-
+<div class="card">
+<h2 data-en="1 · Preparation" data-ru="1 · Подготовка">1 · Подготовка</h2>
+<ol>
+<li data-en="Open this page in &lt;b&gt;Chrome, Edge, Opera or another Chromium browser&lt;/b&gt; on a computer. Firefox and Safari do not support WebMIDI." data-ru="Откройте эту страницу в &lt;b&gt;Chrome, Edge, Opera или другом браузере на Chromium&lt;/b&gt; на компьютере. Firefox и Safari не умеют WebMIDI.">Откройте эту страницу в <b>Chrome, Edge, Opera или другом браузере на Chromium</b> на компьютере. Firefox и Safari не умеют WebMIDI.</li>
+<li data-en="Connect and power on the FM-1 with a &lt;b&gt;data-capable&lt;/b&gt; USB-C cable." data-ru="Подключите FM-1 кабелем USB-C &lt;b&gt;с передачей данных&lt;/b&gt; и включите его.">Подключите FM-1 кабелем USB-C <b>с передачей данных</b> и включите его.</li>
+<li data-en="Close anything that may own the MIDI port: online editors, DAWs and other installers." data-ru="Закройте всё, что могло занять MIDI-порт: онлайн-редакторы, DAW, другие установщики.">Закройте всё, что могло занять MIDI-порт: онлайн-редакторы, DAW, другие установщики.</li>
+<li data-en="If MIDI is unavailable in an embedded preview, download the page and open it directly in the browser, or host it on any HTTPS server." data-ru="Если страница открыта во встроенном просмотре и MIDI недоступен — скачайте файл и откройте его прямо в браузере или разместите на любом HTTPS-хостинге.">Если страница открыта во встроенном просмотре и MIDI недоступен — скачайте файл и откройте его прямо в браузере или разместите на любом HTTPS-хостинге.</li>
+</ol>
+</div>
+<div class="card">
+<h2 data-en="2 · Firmware file" data-ru="2 · Файл прошивки">2 · Файл прошивки</h2>
+<label class="drop" id="drop">
+<input accept=".fwsc" id="file" type="file"/>
+<div data-en="Drop &lt;b&gt;artihive-2.0.7.fwsc&lt;/b&gt; here or click to select" data-ru="Перетащите сюда &lt;b&gt;artihive-2.0.7.fwsc&lt;/b&gt; или нажмите, чтобы выбрать">Перетащите сюда <b>artihive-2.0.7.fwsc</b> или нажмите, чтобы выбрать</div>
+<div class="note" data-en="A factory .fwsc also works for returning to stock firmware" data-ru="Подойдёт и заводской .fwsc — так вы вернётесь на сток" style="margin-top:6px">Подойдёт и заводской .fwsc — так вы вернётесь на сток</div>
+</label>
+<div class="file" id="info">
+<div class="kv"><span data-en="File" data-ru="Файл">Файл</span><span id="fname">—</span></div>
+<div class="kv"><span data-en="Size" data-ru="Размер">Размер</span><span id="fsize">—</span></div>
+<div class="kv"><span data-en="Device identity" data-ru="Идентификатор устройства">Идентификатор устройства</span><span id="fprod">—</span></div>
+<div class="kv"><span data-en="Verification" data-ru="Проверка">Проверка</span><span id="fcheck">—</span></div>
+</div>
+<div class="row">
+<button class="primary" data-en="Install" data-ru="Установить" disabled="" id="go">Установить</button>
+<button data-en="Resume interrupted write" data-ru="Продолжить прерванную запись" disabled="" id="resume">Продолжить прерванную запись</button>
+<button data-en="Find device" data-ru="Найти устройство" id="probe">Найти устройство</button>
+</div>
+<div class="bar" id="bar"><i id="fill"></i></div>
+<div class="status" data-en="No file selected." data-ru="Файл не выбран." id="status">Файл не выбран.</div>
+<pre id="log"></pre>
+<p class="note" data-en="Writing takes about two minutes. The FM-1 displays &lt;b&gt;UPDATE MODE&lt;/b&gt; and a percentage. Do not disconnect USB or close the page." data-ru="Запись занимает около двух минут. Экран FM-1 покажет &lt;b&gt;UPDATE MODE&lt;/b&gt; и проценты. Не отключайте кабель и не закрывайте страницу." style="margin-top:12px">Запись занимает около двух минут. Экран FM-1 покажет <b>UPDATE MODE</b> и проценты. Не отключайте кабель и не закрывайте страницу.</p>
+</div>
+<div class="card warn">
+<h2 data-en="If something was interrupted" data-ru="Если что-то оборвалось">Если что-то оборвалось</h2>
+<ul>
+<li data-en="&lt;b&gt;The write was interrupted.&lt;/b&gt; Reconnect USB and press “Resume interrupted write”. The loader remains on the device and waits for the transfer." data-ru="&lt;b&gt;Запись прервалась.&lt;/b&gt; Переподключите кабель и нажмите «Продолжить прерванную запись». Загрузчик остаётся в устройстве и ждёт продолжения."><b>Запись прервалась.</b> Переподключите кабель и нажмите «Продолжить прерванную запись». Загрузчик остаётся в устройстве и ждёт продолжения.</li>
+<li data-en='&lt;b&gt;The device does not respond or firmware will not boot.&lt;/b&gt; If the app still starts, switch off the FM-1, hold &lt;code&gt;OCT−&lt;/code&gt; and power it on: &lt;b&gt;UPDATE MODE&lt;/b&gt; appears and this page can be used again. If the app bank is empty or damaged before ARTIHIVE starts, &lt;code&gt;OCT−&lt;/code&gt; cannot help; use the chip boot ROM and &lt;a href="https://github.com/kurogedelic/FM-1-transporter"&gt;FM-1-transporter&lt;/a&gt;.' data-ru='&lt;b&gt;Устройство не отвечает или прошивка не грузится.&lt;/b&gt; Если приложение ещё запускается, выключите FM-1, зажмите &lt;code&gt;OCT−&lt;/code&gt; и, не отпуская, включите: появится &lt;b&gt;UPDATE MODE&lt;/b&gt;, и эту страницу можно использовать снова. Если банк приложения пуст или повреждён до запуска ARTIHIVE, &lt;code&gt;OCT−&lt;/code&gt; не поможет — нужен аппаратный boot ROM чипа и &lt;a href="https://github.com/kurogedelic/FM-1-transporter"&gt;FM-1-transporter&lt;/a&gt;.'><b>Устройство не отвечает или прошивка не грузится.</b> Если приложение ещё запускается, выключите FM-1, зажмите <code>OCT−</code> и, не отпуская, включите: появится <b>UPDATE MODE</b>, и эту страницу можно использовать снова. Если банк приложения пуст или повреждён до запуска ARTIHIVE, <code>OCT−</code> не поможет — нужен аппаратный boot ROM чипа и <a href="https://github.com/kurogedelic/FM-1-transporter">FM-1-transporter</a>.</li>
+<li data-en="&lt;b&gt;Return to factory firmware.&lt;/b&gt; Select the V15/V16 file downloaded from M-Vave and press “Install”. Its identity must begin with &lt;code&gt;FM-1_&lt;/code&gt;." data-ru="&lt;b&gt;Возврат на заводскую прошивку.&lt;/b&gt; Выберите скачанный с сайта M-Vave файл V15/V16 и нажмите «Установить». Идентификатор в файле должен начинаться с &lt;code&gt;FM-1_&lt;/code&gt;."><b>Возврат на заводскую прошивку.</b> Выберите скачанный с сайта M-Vave файл V15/V16 и нажмите «Установить». Идентификатор в файле должен начинаться с <code>FM-1_</code>.</li>
+</ul>
+</div>
+<div class="card">
+<h2 data-en="How to play 2.0.7" data-ru="Как играть в 2.0.7">Как играть в 2.0.7</h2>
+<p data-en="A short button tap opens its page on release. Holding it as a modifier does not change pages. HOME selects &lt;b&gt;DRONE&lt;/b&gt; or &lt;b&gt;POLY&lt;/b&gt;." data-ru="Короткое нажатие кнопки открывает страницу после отпускания. Удержание кнопки как модификатора страницу не переключает. HOME выбирает &lt;b&gt;DRONE&lt;/b&gt; или &lt;b&gt;POLY&lt;/b&gt;.">Короткое нажатие кнопки открывает страницу после отпускания. Удержание кнопки как модификатора страницу не переключает. HOME выбирает <b>DRONE</b> или <b>POLY</b>.</p>
+<table>
+<tr><td>HOME</td><td data-en="DRONE / POLY and primary voice controls" data-ru="DRONE / POLY и основные параметры голосов">DRONE / POLY и основные параметры голосов</td></tr>
+<tr><td>EDIT</td><td>FM ROUTE: 2 LOOP · RING · CHAIN · REV · CROSS · SELF</td></tr>
+<tr><td>ENV</td><td>FAST · REL · HOLD · ATK</td></tr>
+<tr><td>LFO</td><td data-en="HYPER LFO; press again for LFO SPACE" data-ru="HYPER LFO; повторное нажатие — LFO SPACE">HYPER LFO; повторное нажатие — LFO SPACE</td></tr>
+<tr><td>FX</td><td data-en="MOD DEL TIME; press again for MOD DEL MOD; SCL — FREEZE" data-ru="MOD DEL TIME; повторное нажатие — MOD DEL MOD; SCL — FREEZE">MOD DEL TIME; повторное нажатие — MOD DEL MOD; SCL — FREEZE</td></tr>
+<tr><td>ARP</td><td data-en="30–300 BPM arpeggiator; internal or external MIDI Clock" data-ru="Арпеджиатор 30–300 BPM; внутренний или внешний MIDI Clock">Арпеджиатор 30–300 BPM; внутренний или внешний MIDI Clock</td></tr>
+<tr><td>SEQ</td><td data-en="STEP; SEQ + HOME toggles DRONE/POLY" data-ru="STEP; SEQ + HOME переключает DRONE/POLY">STEP; SEQ + HOME переключает DRONE/POLY</td></tr>
+<tr><td>PLAY</td><td data-en="Start or stop ARP/STEP; MIDI Start/Continue/Stop also control transport" data-ru="Запуск или остановка ARP/STEP; MIDI Start/Continue/Stop также управляют транспортом">Запуск или остановка ARP/STEP; MIDI Start/Continue/Stop также управляют транспортом</td></tr>
+<tr><td>GLO + KNOB2</td><td data-en="MOD ALL — one FM MOD value for all four pairs" data-ru="MOD ALL — одинаковый FM MOD для всех четырёх пар">MOD ALL — одинаковый FM MOD для всех четырёх пар</td></tr>
+<tr><td>GLO + KNOB3</td><td>VOICE ORDER — SPREAD / LINEAR</td></tr>
+<tr><td>GLO + KNOB4</td><td data-en="PRESS — panel-key response level" data-ru="PRESS — уровень отклика клавиш панели">PRESS — уровень отклика клавиш панели</td></tr>
+<tr><td data-en="REC &gt; 0.7 s" data-ru="REC &gt; 0,7 с">REC &gt; 0,7 с</td><td data-en="SWARM; release REC to return" data-ru="SWARM; отпустите REC для возврата">SWARM; отпустите REC для возврата</td></tr>
+<tr><td>SAVE + REC</td><td data-en="Undo the latest SWARM session" data-ru="Отмена последнего сеанса SWARM">Отмена последнего сеанса SWARM</td></tr>
+<tr><td data-en="SEQ + black key 1–10" data-ru="SEQ + чёрная клавиша 1–10">SEQ + чёрная клавиша 1–10</td><td data-en="Select or build a STEP pattern chain" data-ru="Выбор или построение цепочки STEP-паттернов">Выбор или построение цепочки STEP-паттернов</td></tr>
+<tr><td>SEQ + OCT−/OCT+</td><td data-en="Navigate steps while STEP is stopped" data-ru="Навигация по шагам при остановленном STEP">Навигация по шагам при остановленном STEP</td></tr>
+<tr><td data-en="FREEZE while ARP/STEP runs" data-ru="FREEZE при запущенном ARP/STEP">FREEZE при запущенном ARP/STEP</td><td data-en="Loop length follows the full sequence cycle and tempo" data-ru="Длина петли следует полному циклу секвенции и её темпу">Длина петли следует полному циклу секвенции и её темпу</td></tr>
+<tr><td data-en="Hold SAVE in STEP" data-ru="Удерживать SAVE в STEP">Удерживать SAVE в STEP</td><td data-en="Save the complete ten-pattern bank" data-ru="Сохранить полный банк из десяти паттернов">Сохранить полный банк из десяти паттернов</td></tr>
+</table>
+<p class="note" data-en="&lt;b&gt;New in 2.0.7:&lt;/b&gt; MORPH between factory/user presets, U01–U24, MIDI CC 115–119, the SYSTEM page, safer hold-to-SAVE and U-slot clearing with SAVE + OCT−. U01–U08 migrate automatically." data-ru="&lt;b&gt;Новое в 2.0.7:&lt;/b&gt; MORPH между factory/user пресетами, U01–U24, MIDI CC 115–119, страница SYSTEM, безопасное удержание SAVE и очистка U-слота через SAVE + OCT−. Слоты U01–U08 переносятся автоматически." style="margin-top:10px"><b>Новое в 2.0.7:</b> MORPH между factory/user пресетами, U01–U24, MIDI CC 115–119, страница SYSTEM, безопасное удержание SAVE и очистка U-слота через SAVE + OCT−. Слоты U01–U08 переносятся автоматически.</p>
+<p class="note" data-en="A detailed bilingual STEP guide is available on the main website." data-ru="Подробное двуязычное описание STEP находится на основной странице сайта." style="margin-top:10px">Подробное двуязычное описание STEP находится на основной странице сайта.</p>
+</div>
+<footer data-en="ARTIHIVE 2.0.7 · GPL-3.0-only · independent experimental firmware exploring the FM-1&lt;br/&gt;Update transport: Felucca (Leo Kuroshita, Hügelton Instruments)" data-ru="ARTIHIVE 2.0.7 · GPL-3.0-only · независимая экспериментальная прошивка для исследования возможностей FM-1&lt;br/&gt;Транспорт обновления: Felucca (Leo Kuroshita, Hügelton Instruments)">ARTIHIVE 2.0.7 · GPL-3.0-only · независимая экспериментальная прошивка для исследования возможностей FM-1<br/>Транспорт обновления: Felucca (Leo Kuroshita, Hügelton Instruments)</footer>
+</div>
 <script>
+const UI_LANG=new URLSearchParams(location.search).get('lang')||localStorage.getItem('artihive-lang')||'ru';
+const tr=(ru,en)=>UI_LANG==='en'?en:ru;
+document.documentElement.lang=UI_LANG;
+document.documentElement.dataset.lang=UI_LANG;
+document.title=tr('ARTIHIVE — установка на M-Vave FM-1','ARTIHIVE — installation for M-Vave FM-1');
+document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.getAttribute('data-'+UI_LANG)});
 // ---- fm1pkg.js (GPL-3.0-only, Felucca / Hügelton Instruments) ----
 // SPDX-License-Identifier: GPL-3.0-only
 // Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments
@@ -669,41 +668,41 @@ function log(msg) {
 function progress(f) { $("bar").classList.add("show"); $("fill").style.width = Math.round(f * 100) + "%"; }
 
 const ERR = {
-  notfound: "FM-1 не найден. Проверьте кабель и закройте другие программы, работающие с MIDI.",
-  model: "Модель устройства не совпадает с прошивкой. Ничего не записано.",
-  stopped: "Устройство остановило обмен. Ничего не записано — можно попробовать снова.",
-  lost: "Связь с устройством потеряна. Переподключите кабель и нажмите «Продолжить прерванную запись».",
-  noloader: "Загрузчик не появился. Переподключите кабель и нажмите «Продолжить прерванную запись».",
-  noreturn: "Устройство не вернулось после записи. Выключите и включите его.",
-  mismatch: "Запись закончена, но устройство сообщает другой идентификатор.",
-  badreq: "Устройство запросило данные вне образа. Запись остановлена."
+  notfound: tr("FM-1 не найден. Проверьте кабель и закройте другие программы, работающие с MIDI.","FM-1 was not found. Check the cable and close other MIDI applications."),
+  model: tr("Модель устройства не совпадает с прошивкой. Ничего не записано.","The device model does not match the firmware. Nothing was written."),
+  stopped: tr("Устройство остановило обмен. Ничего не записано — можно попробовать снова.","The device stopped the transfer. Nothing was written; you can try again."),
+  lost: tr("Связь с устройством потеряна. Переподключите кабель и нажмите «Продолжить прерванную запись».","Connection lost. Reconnect USB and press Resume interrupted write."),
+  noloader: tr("Загрузчик не появился. Переподключите кабель и нажмите «Продолжить прерванную запись».","The loader did not appear. Reconnect USB and press Resume interrupted write."),
+  noreturn: tr("Устройство не вернулось после записи. Выключите и включите его.","The device did not return after writing. Power-cycle it."),
+  mismatch: tr("Запись закончена, но устройство сообщает другой идентификатор.","Writing finished, but the device reports a different identity."),
+  badreq: tr("Устройство запросило данные вне образа. Запись остановлена.","The device requested data outside the image. Writing stopped.")
 };
 
 async function loadFile(f) {
   try {
     const bytes = new Uint8Array(await f.arrayBuffer());
     const prod = productOf(bytes);
-    if (!prod.startsWith("FM-1")) throw new Error("в файле идентификатор " + (prod || "пусто") + ", ожидался FM-1_…");
+    if (!prod.startsWith("FM-1")) throw new Error(tr("в файле идентификатор ","file identity is ") + (prod || tr("пусто","empty")) + tr(", ожидался FM-1_…",", expected FM-1_…"));
     const pkg = new Package(bytes);            // CRC заголовка, списка и всех файлов
-    if (!pkg.entries.some((e) => /ota\.bin/i.test(e.name))) throw new Error("в пакете нет загрузчика обновления");
+    if (!pkg.entries.some((e) => /ota\.bin/i.test(e.name))) throw new Error(tr("в пакете нет загрузчика обновления","the package has no update loader"));
     fwsc = bytes; product = prod; image = logicalImage(bytes);
     $("fname").textContent = f.name;
-    $("fsize").textContent = bytes.length.toLocaleString("ru-RU") + " байт";
+    $("fsize").textContent = bytes.length.toLocaleString(UI_LANG==="en"?"en-US":"ru-RU") + tr(" байт"," bytes");
     $("fprod").textContent = prod;
-    $("fcheck").textContent = "контрольные суммы верны";
+    $("fcheck").textContent = tr("контрольные суммы верны","checksums valid");
     $("fcheck").style.color = "var(--ok)";
     $("info").classList.add("show");
     $("go").disabled = false; $("resume").disabled = false;
-    say("Файл проверен и готов к записи.", "ok");
-    log(`${f.name}: ${prod}, ${bytes.length} байт, CRC в порядке`);
+    say(tr("Файл проверен и готов к записи.","File verified and ready to write."), "ok");
+    log(`${f.name}: ${prod}, ${bytes.length}${tr(" байт, CRC в порядке"," bytes, CRC valid")}`);
   } catch (e) {
     fwsc = null; image = null;
     $("info").classList.add("show");
     $("fname").textContent = f.name; $("fsize").textContent = "—"; $("fprod").textContent = "—";
-    $("fcheck").textContent = "не подходит"; $("fcheck").style.color = "var(--bad)";
+    $("fcheck").textContent = tr("не подходит","invalid"); $("fcheck").style.color = "var(--bad)";
     $("go").disabled = true; $("resume").disabled = true;
-    say("Этот файл не подходит: " + e.message, "bad");
-    log("отклонён: " + e.message);
+    say(tr("Этот файл не подходит: ","This file is not suitable: ") + e.message, "bad");
+    log(tr("отклонён: ","rejected: ") + e.message);
   }
 }
 
@@ -714,29 +713,29 @@ const drop = $("drop");
 drop.addEventListener("drop", (e) => { const f = e.dataTransfer.files[0]; if (f) loadFile(f); });
 
 async function midi() {
-  if (!navigator.requestMIDIAccess) throw new Error("этот браузер не поддерживает WebMIDI. Нужен Chrome или Edge на компьютере.");
+  if (!navigator.requestMIDIAccess) throw new Error(tr("этот браузер не поддерживает WebMIDI. Нужен Chrome или Edge на компьютере.","This browser does not support WebMIDI. Use Chrome or Edge on a computer."));
   if (!access) {
     access = await navigator.requestMIDIAccess({ sysex: true });
-    log("WebMIDI: доступ разрешён");
+    log(tr("WebMIDI: доступ разрешён","WebMIDI: access granted"));
   }
   return access;
 }
 
 function step(name, detail) {
   const map = {
-    start: ["Устройство найдено, начинаем", 0.05],
-    verify: ["Проверка пакета устройством", null],
-    loader: ["Пакет принят, устройство уходит в загрузчик", 0.15],
-    write: ["Запись флеша", null],
-    reboot: ["Запись завершена, перезагрузка", 0.97],
-    done: ["Готово", 1]
+    start: [tr("Устройство найдено, начинаем","Device found, starting"), 0.05],
+    verify: [tr("Проверка пакета устройством","Device package verification"), null],
+    loader: [tr("Пакет принят, устройство уходит в загрузчик","Package accepted, entering loader"), 0.15],
+    write: [tr("Запись флеша","Writing flash"), null],
+    reboot: [tr("Запись завершена, перезагрузка","Write complete, rebooting"), 0.97],
+    done: [tr("Готово","Done"), 1]
   };
   const [text, f] = map[name] || [name, null];
-  if (name === "verify") { say(text + "…"); if (detail % 64 === 0) log(`проверка: ${detail} блоков`); return; }
+  if (name === "verify") { say(text + "…"); if (detail % 64 === 0) log(`${tr("проверка","verification")}: ${detail} ${tr("блоков","blocks")}`); return; }
   if (name === "write") {
     say(text + "…");
     progress(Math.min(0.95, 0.15 + detail / 1400));
-    if (detail % 128 === 0) log(`запись: ${detail} блоков`);
+    if (detail % 128 === 0) log(`${tr("запись","writing")}: ${detail} ${tr("блоков","blocks")}`);
     return;
   }
   say(text + (detail ? ": " + detail : ""), name === "done" ? "ok" : "");
@@ -753,17 +752,17 @@ function lock(on) {
 
 $("go").addEventListener("click", async () => {
   if (busy || !fwsc) return;
-  if (!confirm(`Записать ${product} в устройство?\n\nСтарая прошивка будет стёрта. Не отключайте кабель около двух минут.`)) return;
+  if (!confirm(`${tr("Записать","Write")} ${product} ${tr("в устройство?\n\nСтарая прошивка будет стёрта. Не отключайте кабель около двух минут.","to the device?\n\nThe old firmware will be erased. Do not disconnect USB for about two minutes.")}`)) return;
   lock(true);
   try {
     const a = await midi();
     const up = new Updater(a, log);
     const id = await up.install(image, product, step);
-    say("Установлено: " + id + ". Можно играть.", "ok");
+    say(tr("Установлено: ","Installed: ") + id + tr(". Можно играть.",". Ready to play."), "ok");
     progress(1);
   } catch (e) {
     const msg = ERR[e.code] || e.message;
-    say(msg, "bad"); log("ошибка: " + (e.code || "") + " " + e.message + (e.detail ? " (" + e.detail + ")" : ""));
+    say(msg, "bad"); log(tr("ошибка: ","error: ") + (e.code || "") + " " + e.message + (e.detail ? " (" + e.detail + ")" : ""));
   } finally { lock(false); }
 });
 
@@ -773,12 +772,12 @@ $("resume").addEventListener("click", async () => {
   try {
     const a = await midi();
     const up = new Updater(a, log);
-    say("Ищем загрузчик…");
+    say(tr("Ищем загрузчик…","Looking for loader…"));
     const ok = await up.resume(image, step, product);
-    if (ok) { say("Запись продолжена и завершена.", "ok"); progress(1); }
-    else { say("Загрузчик не найден. Выключите FM-1, зажмите OCT− и включите — затем нажмите эту кнопку снова.", "warn"); }
+    if (ok) { say(tr("Запись продолжена и завершена.","Write resumed and completed."), "ok"); progress(1); }
+    else { say(tr("Загрузчик не найден. Выключите FM-1, зажмите OCT− и включите — затем нажмите эту кнопку снова.","Loader not found. Switch off the FM-1, hold OCT− and power it on, then press this button again."), "warn"); }
   } catch (e) {
-    say(ERR[e.code] || e.message, "bad"); log("ошибка: " + e.message);
+    say(ERR[e.code] || e.message, "bad"); log(tr("ошибка: ","error: ") + e.message);
   } finally { lock(false); }
 });
 
@@ -786,14 +785,14 @@ $("probe").addEventListener("click", async () => {
   try {
     const a = await midi();
     const up = new Updater(a, log);
-    say("Опрашиваем порты…");
+    say(tr("Опрашиваем порты…","Scanning ports…"));
     const dev = await up.find();
-    if (dev) { say("Найдено: " + dev.id.text + " на порту " + dev.name, "ok"); log("устройство: " + dev.id.text); dev.link.close(); }
-    else { say("FM-1 не отвечает. Проверьте кабель и закройте другие MIDI-программы.", "warn"); }
-  } catch (e) { say(e.message, "bad"); log("ошибка: " + e.message); }
+    if (dev) { say(tr("Найдено: ","Found: ") + dev.id.text + tr(" на порту "," on port ") + dev.name, "ok"); log(tr("устройство: ","device: ") + dev.id.text); dev.link.close(); }
+    else { say(tr("FM-1 не отвечает. Проверьте кабель и закройте другие MIDI-программы.","FM-1 is not responding. Check USB and close other MIDI applications."), "warn"); }
+  } catch (e) { say(e.message, "bad"); log(tr("ошибка: ","error: ") + e.message); }
 });
 
-log("Страница готова. Выберите файл прошивки.");
+log(tr("Страница готова. Выберите файл прошивки.","Page ready. Select a firmware file."));
 </script>
 </body>
 </html>
