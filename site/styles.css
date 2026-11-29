@@ -656,3 +656,18 @@ html[data-site-theme] .install-v2-actions a.hub-install span{
   text-shadow:none!important;
   opacity:1!important;
 }
+
+/* Page 01: hardware performance note for the browser emulator. */
+.page-copy .emulator-cpu-note{margin:0 0 28px;padding:12px 14px;border-left:3px solid var(--theme-d,#ff93b5);font:11px/1.55 Pixel,monospace;max-width:580px;background:#00000022;opacity:.9}
+.page-copy .emulator-cpu-note[hidden]{display:none}
+.signal-cpu-note{margin-top:28px;padding:18px 20px;border:1px solid var(--theme-d,#ff93b5);border-left-width:5px;background:#0000002e;color:var(--theme-e,#fff);font:12px/1.65 Pixel,monospace;letter-spacing:.02em}
+/* Full-width CPU note directly below the four emulator cards. */
+.emulator-notes .signal-cpu-note{grid-column:1/-1;margin:0;min-height:0;padding:22px 24px;border:3px solid #d21f45;background:#08080b;color:#fff7f7;font:12px/1.65 Pixel,monospace;letter-spacing:.02em}
+/* Fifth emulator card: one unmistakable full-width rectangle below the four squares. */
+.emulator-notes .emulator-cpu-warning,
+html[data-site-theme] .emulator-notes .emulator-cpu-warning{grid-column:1/-1;display:grid;grid-template-columns:150px 1fr;min-height:0;padding:24px;background:#08080b;border:3px solid #ff405f;color:#fff7f7}
+.emulator-notes .emulator-cpu-warning b,
+html[data-site-theme] .emulator-notes .emulator-cpu-warning b{color:#ff405f!important;font:700 18px/1 var(--font-pixel)}
+.emulator-notes .emulator-cpu-warning span,
+html[data-site-theme] .emulator-notes .emulator-cpu-warning span{color:#fff7f7;font-weight:700;line-height:1.45}
+@media(max-width:560px){.emulator-notes .emulator-cpu-warning{grid-template-columns:1fr;gap:10px}}

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#7f2947">
   <meta name="description" content="ARTIHIVE 2.0.7 — eight-voice experimental drone, polyphonic FM synthesizer, MIDI-synchronised instrument and STEP sequencer firmware for the M-VAVE FM-1.">
   <title>ARTIHIVE 2.0.7 — FM-1 firmware by KHAV</title>
-  <link rel="stylesheet" href="styles.css?v=207-stable-7">
+  <link rel="stylesheet" href="styles.css?v=207-stable-15">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -76,7 +76,7 @@
           <p class="page-index" id="page-index">01 / 13</p>
           <h3 id="page-title">DRONE</h3>
           <p id="page-description">Eight independently tuned voices, four FM pairs and a live output oscilloscope.</p>
-          <div class="knobs" id="page-knobs"><span>TUNE</span><span>FINE</span><span>SHARP</span><span>MOD</span></div>
+          <div class="knobs" id="page-knobs"><span>TUNE</span><span>FINE</span><span>SHARP</span><span>SKEW</span></div>
           <div class="page-tabs" id="page-tabs" role="tablist" aria-label="Interface pages"></div>
         </div>
       </div>
@@ -155,6 +155,7 @@
           <article><b>SOUND</b><span data-en="The firmware DSP runs directly in WebAssembly." data-ru="DSP прошивки работает непосредственно в WebAssembly.">The firmware DSP runs directly in WebAssembly.</span></article>
           <article><b>CONTROL</b><span data-en="Use the virtual panel or your computer keyboard." data-ru="Используйте виртуальную панель или клавиатуру компьютера.">Use the virtual panel or your computer keyboard.</span></article>
           <article><b>UPDATE</b><span data-en="If an older build opens, select “Check for firmware updates”." data-ru="Если открылась старая сборка, выберите «Check for firmware updates».">If an older build opens, select “Check for firmware updates”.</span></article>
+          <article class="emulator-cpu-warning"><b data-en="CPU LOAD" data-ru="НАГРУЗКА CPU">CPU LOAD</b><span data-en="The browser emulator may report CPU overloads. On real FM-1 hardware the CPU load stays below 80%, and ARTIHIVE operates reliably." data-ru="В браузерном эмуляторе могут появляться сообщения о перегрузке процессора. На реальном FM-1 нагрузка CPU не превышает 80%, и ARTIHIVE работает стабильно.">The browser emulator may report CPU overloads. On real FM-1 hardware the CPU load stays below 80%, and ARTIHIVE operates reliably.</span></article>
         </div>
       </div>
     </section>
@@ -216,6 +217,6 @@
   </main>
 
   <footer><div class="brand"><span>ARTIHIVE</span></div><p>Created by KHAV · 2026</p><p data-en="Independent community firmware." data-ru="Независимая пользовательская прошивка.">Independent community firmware.</p></footer>
-  <script src="app.js?v=207-stable-7"></script>
+  <script src="app.js?v=207-stable-15"></script>
 </body>
 </html>
