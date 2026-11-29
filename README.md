@@ -1,57 +1,47 @@
 <img width="1456" height="720" alt="artihive-logo-640x320-byKHAV" src="https://github.com/user-attachments/assets/35a2a57f-775d-4690-bc15-717b30609ded" />
-
-
-
-
-
 # ARTIHIVE
 
-ARTIHIVE is an experimental eight-voice drone and polyphonic synthesizer firmware for the **M-VAVE FM-1**. It combines evolving FM textures, long envelopes, stereo motion, modulated delay, distortion, compression, mutation and exact-tempo arpeggiation in a compact performance instrument.
+ARTIHIVE is user firmware for the M-Vave FM-1 and compatible SMK-37 family devices.
 
-## Main features
+The firmware uses eight digital voices arranged into four pairs. Each pair has separate waveform and modulation-routing parameters.
 
-- Separate **DRONE** and **POLY** modes.
-- Eight oscillator voices arranged as four interacting FM pairs.
-- Full 27-key chromatic POLY keyboard, including black-key semitones.
-- Eight-voice allocation with oldest-note stealing.
-- ROOT, global SHARP, DETUNE and global MOD controls in POLY.
-- Global envelope editing when no key is held.
-- Hold a note while editing to change that voice's FAST, RELEASE or ATTACK independently.
-- Hyper LFO with linked operators and stereo SPACE movement.
-- Dual modulated delay with LFO and self-modulation sources.
-- Output distortion and lightweight stereo-linked compression.
-- ARPEGGIO with exact 30–300 BPM, multiple traversal orders and programmable USER steps.
-- Context-sensitive mutation with one-level undo.
-- Sixteen factory presets and eight user slots.
-- Twelve visual themes with high-contrast text and logo outlines on textured backgrounds.
+The instrument supports two performance modes:
 
-## DRONE mode
+- DRONE — control of eight voices with individual pitch;
+- POLY — chromatic polyphonic performance using the device keyboard.
 
-DRONE preserves the original ARTIHIVE performance model. The eight lower sensors trigger independently tuned voices, while latches, PLAY and HOLD can create sustained layers. OCT− and OCT+ transpose by semitones.
+ARTIHIVE includes:
 
-## POLY mode
-
-Press **HOME** a second time from DRONE to enter POLY. Press HOME again to return to DRONE.
-
-All 27 physical keys play chromatically. Eight notes can sound simultaneously; a ninth note steals the oldest active voice. OCT− and OCT+ move the keyboard by octaves.
-
-POLY intentionally has no drones, latches, PLAY drones or HOLD floor. Note level and outgoing velocity are fixed at 127.
-
-### POLY envelope editing
-
-- With no held key, FAST, RELEASE and ATTACK change all eight voices together.
-- While notes are held, the controls edit only the newest still-held voice.
-- HOLD remains inactive and displays `OFF`.
-
-### Current POLY boundaries
-
-- POLY settings are not stored in presets.
-- Incoming MIDI retains the compatible DRONE voice-address mapping.
-- Chromatic POLY allocation applies to the physical keyboard.
-- Outgoing POLY key events use their true note numbers with velocity 127.
-
-
-
+- per-voice pitch control;
+- per-voice fine tuning;
+- waveform shaping;
+- per-pair waveform symmetry control;
+- six FM modulation structures;
+- per-pair modulation source selection;
+- four FM signal-shaping modes;
+- two linked low-frequency oscillators;
+- six HYPER LFO combination modes;
+- stereo voice-position control;
+- a dual-line modulation delay;
+- self and cross delay modulation;
+- delay modulation phase control;
+- FREEZE;
+- an arpeggiator;
+- a step sequencer;
+- ten STEP banks;
+- MIDI Clock synchronisation;
+- an internal tempo range of 30–300 BPM;
+- DRIVE;
+- BIT ROT;
+- an output compressor;
+- 13 factory presets;
+- 24 user slots;
+- morphing between user and factory presets;
+- SMOOTH and SPLIT morphing modes;
+- MIDI CC parameter control;
+- USB MIDI and TRS MIDI Type-A;
+- 12 interface colour themes;
+- on-screen system information.
 
 ## Package identity
 
