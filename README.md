@@ -1,5 +1,5 @@
 <img width="1456" height="720" alt="artihive-logo-640x320-byKHAV" src="https://github.com/user-attachments/assets/35a2a57f-775d-4690-bc15-717b30609ded" />
-# ARTIHIVE
+
 
 ARTIHIVE is user firmware for the M-Vave FM-1 and compatible SMK-37 family devices.
 
