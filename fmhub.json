@@ -1,9 +1,5 @@
 {
-  "what": "Eight-voice experimental drone and polyphonic FM synthesizer with four interacting pairs, Hyper LFO, stereo motion, dual modulated delay and STEP sequencing.
-
-IMPORTANT: After startup, there will be no sound until PLAY is pressed for the first time.
-
-Artistically inspired by SOMA LYRA-8; independently developed. ",
+  "what": "Eight-voice experimental drone and polyphonic FM synthesizer with four interacting pairs, Hyper LFO, stereo motion, dual modulated delay and STEP sequencing. IMPORTANT: After startup, there will be no sound until PLAY is pressed for the first time. Artistically inspired by SOMA LYRA-8.",
   "author": "KHAV",
   "kinds": ["synth"],
   "play": "https://khavld.github.io/ARTIHIVE/",
